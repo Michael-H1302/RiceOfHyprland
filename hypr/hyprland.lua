@@ -108,17 +108,31 @@ hl.config({
 
 
 -- ####### Define Animations for window movements here
-hl.curve("spring_slow", { 
+hl.curve("window_open", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 50, 
+    stiffness = 55, 
     dampening = 14
 })
 
-hl.curve("spring_fast", { 
+hl.curve("window_close", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 80, 
+    stiffness = 55, 
+    dampening = 14     
+})
+
+hl.curve("window_move", { 
+    type = "spring", 
+    mass = 0.51, 
+    stiffness = 70, 
+    dampening = 14
+})
+
+hl.curve("workspace_switch", { 
+    type = "spring", 
+    mass = 0.51, 
+    stiffness = 85, 
     dampening = 14
 })
 
@@ -129,10 +143,26 @@ hl.curve("instant_fade", {
 
 -- ############################ Configure opening animation of windows
 hl.animation({ 
-    leaf = "windows", 
+    leaf = "windowsIn", 
     enabled = true, 
     speed = 3, 
-    spring = "spring_slow", 
+    spring = "window_open", 
+    style = "popin 60%" 
+})
+
+hl.animation({
+    leaf = "windowsOut", 
+    enabled = true, 
+    speed = 3,           
+    spring = "window_close", 
+    style = "popin 60%" 
+})
+
+hl.animation({ 
+    leaf = "windowsMove", 
+    enabled = true, 
+    speed = 3, 
+    spring = "window_move", 
     style = "popin 60%" 
 })
 
@@ -140,8 +170,8 @@ hl.animation({
 hl.animation({ 
     leaf = "workspaces", 
     enabled = true, 
-    speed = 2.5, 
-    spring = "spring_fast", 
+    speed = 1, 
+    spring = "workspace_switch", 
     style = "slide" 
 })
 
