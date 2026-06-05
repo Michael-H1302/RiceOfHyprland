@@ -60,15 +60,6 @@
         "max-length": 100
     },
 
-    "custom/launcher": {
-        "format": "{}",
-        "tooltip": true,
-        "exec": "echo '{\"text\":\"💧\",\"tooltip\":\"Open rofi launcher\"}'",
-        "return-type": "json",
-        "on-click": "sleep 0.2 && hyprctl dispatch hyprexpo:expo toggle",
-        "on-click-right": "sleep 0.2 && hyprctl dispatch hyprexpo:expo toggle"
-    },
-    
     "custom/firefox": {
         "format": "{}",
         "tooltip": true,
