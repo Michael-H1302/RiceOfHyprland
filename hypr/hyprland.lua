@@ -15,17 +15,17 @@
 -- hyprpm enable hyprexpo
 
 -- Now it's safe to define the config
-hl.config({
-    plugin = {
-        hyprexpo = {
-            columns = 3,
-            gaps_in = 5,            
-            gaps_out = 5,           
-            bg_col = "rgb(111111)",
-            workspace_method = "first 1",
-        }
-    }
-})
+--hl.config({
+--    plugin = {
+--        hyprexpo = {
+--            columns = 3,
+--            gaps_in = 5,            
+--            gaps_out = 5,           
+ --           bg_col = "rgb(111111)",
+  --          workspace_method = "first 1",
+    --    }
+    --}
+--})
 
 --###############
 --## MONITORS ###
@@ -44,6 +44,14 @@ hl.monitor({
     mode     = "1920x1080@60",
     position = "2560x0",
     scale    = 1,
+})
+
+hl.config({
+    input = {
+        tablet = {
+            output = "DP-4",
+        },
+    },
 })
 
 --##################
@@ -111,29 +119,29 @@ hl.config({
 hl.curve("window_open", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 55, 
+    stiffness = 200, 
     dampening = 14
 })
 
 hl.curve("window_close", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 55, 
-    dampening = 14     
+    stiffness = 20, 
+    dampening = 100     
 })
 
 hl.curve("window_move", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 70, 
-    dampening = 14
+    stiffness = 200, 
+    dampening = 20
 })
 
 hl.curve("workspace_switch", { 
     type = "spring", 
     mass = 0.51, 
-    stiffness = 85, 
-    dampening = 14
+    stiffness = 250, 
+    dampening = 20
 })
 
 hl.curve("instant_fade", { 
@@ -145,7 +153,7 @@ hl.curve("instant_fade", {
 hl.animation({ 
     leaf = "windowsIn", 
     enabled = true, 
-    speed = 3, 
+    speed = 1, 
     spring = "window_open", 
     style = "popin 60%" 
 })
@@ -153,7 +161,7 @@ hl.animation({
 hl.animation({
     leaf = "windowsOut", 
     enabled = true, 
-    speed = 3,           
+    speed = 1,           
     spring = "window_close", 
     style = "popin 60%" 
 })
@@ -161,7 +169,7 @@ hl.animation({
 hl.animation({ 
     leaf = "windowsMove", 
     enabled = true, 
-    speed = 3, 
+    speed = 3,
     spring = "window_move", 
     style = "popin 60%" 
 })
@@ -182,9 +190,6 @@ hl.animation({
     speed = 1, 
     bezier = "instant_fade" 
 })
-
-
-
 
 -- !!!!! Custom layer rules !!!!!!
 hl.layer_rule({
@@ -262,17 +267,21 @@ local mainMod = "SUPER"
 -- FIXED: Replaced hardcoded strings with the local variables defined above
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exit())
+--hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("grim"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("bash -c 'grim -o DP-3 ~/Bilder/lockscreen1.png && hyprlock'"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("bash -c 'grim -o DP-4 ~/Bilder/lockscreen1.png && hyprlock'"))
 hl.bind(mainMod .. " + y", hl.dsp.exec_cmd("bash -c 'hyprshot -m region'"))
 --hl.bind(mainMod .. " + ALT_L", hl.dsp.exec_cmd("bash -c 'hyprctl dispatch hyprexpo:expo toggle'"))
 hl.bind(mainMod .. " + ALT_L", function() hl.plugin.hyprexpo.expo("toggle") end)
+
+-- Some more keybinding
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("waynote toggle"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("waynote new HDMI-A-3"))
 
 
 -- Move focus with mainMod + arrow keys
