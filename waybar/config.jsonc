@@ -1,6 +1,6 @@
 {
-    "modules-right": ["custom/shaderoff", "custom/shaderwarm", "custom/shaderdimmed", "custom/audiotoggle", "clock"],
-    "modules-left": ["custom/launcher", "custom/firefox", "cpu", "memory", "temperature", "network"],
+    "modules-right": ["custom/shaderoff", "custom/shaderwarm", "custom/shaderdimmed", "custom/brightness", "custom/audiotoggle", "clock"],
+    "modules-left": ["hyprland/workspaces", "custom/launcher", "custom/firefox", "cpu", "memory", "temperature", "network"],
     "modules-center": [ "hyprland/window"],
 
     "clock": {
@@ -54,6 +54,22 @@
         "interval": 2
     },
 
+    "hyprland/workspaces": {
+        "format": "{name}{windows}",
+        "active-only": false,
+        "all-outputs": false,
+        "show-special": true,
+        "sort-by": "number",
+        "workspace-taskbar": {
+            "enable": true,
+            "update-active-window": true,
+            "format": "{icon}",
+            "icon-size": 16,
+            "orientation": "horizontal",
+            "on-click-window": "[ {button} -eq 1 ] && addr={address} && hyprctl dispatch focuswindow address:0x${addr#0x}"
+        }
+    },
+
     "hyprland/window": {
         "format": "{}",
         "separate-outputs": true,
@@ -103,5 +119,13 @@
         "return-type": "json",
         "on-click": "sh ~/.config/custom_scripts/turn_off_shader.sh",
         "on-click-right": "sh ~/.config/turn_off_shader.sh"
+    },
+
+    "custom/brightness":{
+        "format": "{}",
+        "tooltip": true,
+        "exec": "echo '{\"text\":\"🔆\",\"tooltip\":\"Adjust brightness\"}'",
+        "return-type": "json",
+        "on-click": "~/.config/custom_scripts/brightness_slider.py"
     }
 }

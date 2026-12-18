@@ -92,6 +92,65 @@
     border-radius: 15px;
 }
 
+#workspaces {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-right: 5px;
+    padding-left: 4px;
+    padding-right: 4px;
+    background: @base;
+    border-radius: 15px;
+}
+
+#workspaces button {
+    min-height: 0;
+    min-width: 0;
+    padding: 0 8px;
+    margin: 0 2px;
+    color: rgba(255, 255, 255, 0.65);
+    background: transparent;
+    border: none;
+    border-radius: 15px;
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+#workspaces button.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: rgba(243, 139, 168, 0.35);
+    color: #f38ba8;
+}
+
+#workspaces .workspace-label {
+    margin: 0 2px;
+}
+
+#workspaces .taskbar-window {
+    margin-left: 4px;
+    padding: 2px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+#workspaces .taskbar-window:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+#workspaces .taskbar-window.active {
+    background: rgba(255, 255, 255, 0.28);
+}
+
 #custom-firefox
 {
     margin-top: 5px;
@@ -137,6 +196,17 @@
 }
 
 #custom-shaderdimmed
+{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-right: 5px; /* Do not touch module to the right */
+    padding-left: 10px;
+    padding-right: 10px;
+    background: @base;
+    border-radius: 15px;
+}
+
+#custom-brightness
 {
     margin-top: 5px;
     margin-bottom: 5px;
